@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/waitlist", "destination": "/waitlist.html" }
+  ]
+}

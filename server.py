@@ -1,6 +1,7 @@
 import json
 import os
 import sqlite3
+import html
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse
@@ -9,11 +10,65 @@ from urllib.parse import urlparse
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.getenv("DATA_DIR", BASE_DIR)
 DB_PATH = os.path.join(DATA_DIR, "ramani_waitlist.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 HOST = "0.0.0.0"
 PORT = int(os.getenv("PORT", "8080"))
 
+_PG = None
+
+
+def _load_pg():
+    global _PG
+    if _PG is not None:
+        return _PG
+    try:
+        import psycopg2
+        import psycopg2.extras
+        from psycopg2 import errors as pg_errors
+
+        _PG = {
+            "psycopg2": psycopg2,
+            "extras": psycopg2.extras,
+            "errors": pg_errors,
+        }
+    except ImportError as error:
+        raise RuntimeError(
+            "DATABASE_URL is set but psycopg2 is not installed. "
+            "Install dependencies with: pip install -r requirements.txt"
+        ) from error
+    return _PG
+
+
+def use_postgres():
+    return bool(DATABASE_URL)
+
+
+def pg_conn():
+    if not use_postgres():
+        raise RuntimeError("PostgreSQL not configured.")
+    pg = _load_pg()
+    return pg["psycopg2"].connect(DATABASE_URL)
+
 
 def init_db():
+    if use_postgres():
+        conn = pg_conn()
+        cur = conn.cursor()
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS waitlist (
+                id BIGSERIAL PRIMARY KEY,
+                first_name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                source TEXT NOT NULL DEFAULT 'website',
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            )
+            """
+        )
+        conn.commit()
+        conn.close()
+        return
+
     os.makedirs(DATA_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
@@ -87,6 +142,30 @@ class RamaniHandler(BaseHTTPRequestHandler):
         if "@" not in email or "." not in email:
             return json_response(self, {"error": "Please enter a valid email address."}, 400)
 
+        if use_postgres():
+            created_at = datetime.now(timezone.utc)
+            conn = pg_conn()
+            cur = conn.cursor()
+            try:
+                cur.execute(
+                    """
+                    INSERT INTO waitlist (first_name, email, source, created_at)
+                    VALUES (%s, %s, %s, %s)
+                    """,
+                    (first_name, email, source, created_at),
+                )
+                conn.commit()
+            except Exception as error:
+                conn.rollback()
+                pg = _load_pg()
+                if isinstance(error, pg["errors"].UniqueViolation):
+                    conn.close()
+                    return json_response(self, {"error": "This email is already on the waitlist."}, 409)
+                conn.close()
+                raise
+            conn.close()
+            return json_response(self, {"message": "Successfully added to waitlist."}, 201)
+
         created_at = datetime.now(timezone.utc).isoformat()
         conn = sqlite3.connect(DB_PATH)
         cur = conn.cursor()
@@ -118,6 +197,18 @@ class RamaniHandler(BaseHTTPRequestHandler):
         self.wfile.write(content)
 
     def serve_waitlist_json(self):
+        if use_postgres():
+            pg = _load_pg()
+            conn = pg_conn()
+            cur = conn.cursor(cursor_factory=pg["extras"].RealDictCursor)
+            cur.execute(
+                "SELECT id, first_name AS \"firstName\", email, source, created_at AS \"createdAt\" "
+                "FROM waitlist ORDER BY id DESC"
+            )
+            rows = cur.fetchall()
+            conn.close()
+            return json_response(self, rows)
+
         conn = sqlite3.connect(DB_PATH)
         cur = conn.cursor()
         cur.execute(
@@ -138,16 +229,31 @@ class RamaniHandler(BaseHTTPRequestHandler):
         return json_response(self, result)
 
     def serve_waitlist_page(self):
-        conn = sqlite3.connect(DB_PATH)
-        cur = conn.cursor()
-        cur.execute(
-            "SELECT first_name, email, source, created_at FROM waitlist ORDER BY id DESC"
-        )
-        rows = cur.fetchall()
-        conn.close()
+        if use_postgres():
+            conn = pg_conn()
+            cur = conn.cursor()
+            cur.execute(
+                "SELECT first_name, email, source, created_at "
+                "FROM waitlist ORDER BY id DESC"
+            )
+            rows = cur.fetchall()
+            conn.close()
+        else:
+            conn = sqlite3.connect(DB_PATH)
+            cur = conn.cursor()
+            cur.execute(
+                "SELECT first_name, email, source, created_at FROM waitlist ORDER BY id DESC"
+            )
+            rows = cur.fetchall()
+            conn.close()
 
         row_html = "".join(
-            f"<tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>" for r in rows
+            f"<tr>"
+            f"<td>{html.escape(str(r[0]))}</td>"
+            f"<td>{html.escape(str(r[1]))}</td>"
+            f"<td>{html.escape(str(r[2]))}</td>"
+            f"<td>{html.escape(str(r[3]))}</td>"
+            f"</tr>" for r in rows
         )
         html = f"""<!doctype html>
 <html>

@@ -2,30 +2,47 @@
 
 Landing page + waitlist backend for RAMANI.
 
-## Local run
+## Deploy on Render (recommended)
 
-1. Start the server:
+This repo is configured to run on Render with:
+- `server.py` serving `index.html`, `logo.png`, `/api/waitlist`, and `/waitlist`
+- **Render Postgres** via `DATABASE_URL` (see `render.yaml`)
 
-   ```bash
-   python server.py
-   ```
+### 1) Deploy using Blueprint
 
-2. Open:
-   - App: `http://127.0.0.1:8080/`
-   - Waitlist dashboard: `http://127.0.0.1:8080/waitlist`
-
-## Deploy on Render
-
-This repo includes `render.yaml` for quick deploy.
-
-1. Push this project to GitHub.
-2. In Render, click **New +** -> **Blueprint**.
-3. Select your GitHub repo and deploy.
-4. Render will:
-   - Run `python server.py`
-   - Mount persistent storage at `/var/data`
-   - Save waitlist records in SQLite at `/var/data/ramani_waitlist.db`
+1. Push this repo to GitHub.
+2. In Render: **New +** -> **Blueprint**.
+3. Select this repo and deploy.
+4. Render will create:
+   - Web service `ramani`
+   - Postgres database `ramani-db`
+   - `DATABASE_URL` wired automatically
 
 After deploy:
-- Main app: `https://<your-service>.onrender.com/`
-- Waitlist viewer: `https://<your-service>.onrender.com/waitlist`
+- App: `https://<your-service>.onrender.com/`
+- Waitlist dashboard: `https://<your-service>.onrender.com/waitlist`
+- Waitlist API:
+  - `GET /api/waitlist` (list)
+  - `POST /api/waitlist` (`{ "firstName": "...", "email": "...", "source": "..." }`)
+
+### 2) Local development
+
+Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+Either run with SQLite (no env vars):
+```bash
+python server.py
+```
+
+Or run with Postgres by setting `DATABASE_URL` to your Render/Supabase/Neon connection string.
+
+## Optional: Vercel + Supabase (serverless)
+
+If you prefer Vercel, this repo also includes:
+- `api/waitlist.js` (Vercel serverless)
+- `waitlist.html` + `vercel.json`
+
+Follow Supabase setup in `supabase/schema.sql` and configure `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` in Vercel.

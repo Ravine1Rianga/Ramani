@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAMANI Waitlist</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; margin: 0; background: #fff8ed; color: #3a2418; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+    h1 { margin: 0 0 8px; }
+    p { margin: 0 0 18px; color: #6a4531; }
+    .card { background: #fff; border: 1px solid #f0dfcc; border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #f7e8d7; font-size: 0.95rem; }
+    th { background: #c4450e; color: #fff; }
+    .count { font-weight: 700; color: #8f2f08; }
+    .loading { padding: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>RAMANI Waitlist</h1>
+    <p>Total signups: <span id="count" class="count">0</span></p>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Email</th>
+            <th>Source</th>
+            <th>Signed Up At (UTC)</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td colspan="4" class="loading">Loading waitlist...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    async function loadWaitlist() {
+      const rowsEl = document.getElementById('rows');
+      const countEl = document.getElementById('count');
+
+      try {
+        const response = await fetch('/api/waitlist');
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Could not load waitlist.');
+        }
+
+        countEl.textContent = String(data.length);
+        if (!data.length) {
+          rowsEl.innerHTML = "<tr><td colspan='4'>No signups yet.</td></tr>";
+          return;
+        }
+
+        rowsEl.innerHTML = data.map((row) => {
+          return `<tr>
+            <td>${row.first_name || ''}</td>
+            <td>${row.email || ''}</td>
+            <td>${row.source || ''}</td>
+            <td>${row.created_at || ''}</td>
+          </tr>`;
+        }).join('');
+      } catch (error) {
+        rowsEl.innerHTML = `<tr><td colspan="4">${error.message}</td></tr>`;
+      }
+    }
+
+    loadWaitlist();
+  </script>
+</body>
+</html>

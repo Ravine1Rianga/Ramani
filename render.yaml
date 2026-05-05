@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ramani
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: ramani-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -65,6 +65,19 @@ def init_db():
             )
             """
         )
+        cur.execute(
+            """
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id BIGSERIAL PRIMARY KEY,
+                first_name TEXT NOT NULL,
+                last_name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                role TEXT NOT NULL,
+                message TEXT NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            )
+            """
+        )
         conn.commit()
         conn.close()
         return
@@ -79,6 +92,19 @@ def init_db():
             first_name TEXT NOT NULL,
             email TEXT NOT NULL UNIQUE,
             source TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )
+        """
+    )
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS contact_messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            first_name TEXT NOT NULL,
+            last_name TEXT NOT NULL,
+            email TEXT NOT NULL,
+            role TEXT NOT NULL,
+            message TEXT NOT NULL,
             created_at TEXT NOT NULL
         )
         """
@@ -118,11 +144,15 @@ class RamaniHandler(BaseHTTPRequestHandler):
             return self.serve_waitlist_page()
         if path == "/api/waitlist":
             return self.serve_waitlist_json()
+        if path == "/api/waitlist/count":
+            return self.serve_waitlist_count()
 
         self.send_error(404, "Not Found")
 
     def do_POST(self):
         parsed = urlparse(self.path)
+        if parsed.path == "/api/contact":
+            return self.handle_contact_post()
         if parsed.path != "/api/waitlist":
             return self.send_error(404, "Not Found")
 
@@ -137,8 +167,10 @@ class RamaniHandler(BaseHTTPRequestHandler):
         email = (data.get("email") or "").strip().lower()
         source = (data.get("source") or "website").strip()
 
-        if not first_name or not email:
-            return json_response(self, {"error": "First name and email are required."}, 400)
+        if not first_name:
+            first_name = "Waitlist"
+        if not email:
+            return json_response(self, {"error": "Email is required."}, 400)
         if "@" not in email or "." not in email:
             return json_response(self, {"error": "Please enter a valid email address."}, 400)
 
@@ -193,6 +225,9 @@ class RamaniHandler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(content)))
+        if content_type.startswith("text/html"):
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Pragma", "no-cache")
         self.end_headers()
         self.wfile.write(content)
 
@@ -227,6 +262,72 @@ class RamaniHandler(BaseHTTPRequestHandler):
             for row in rows
         ]
         return json_response(self, result)
+
+    def serve_waitlist_count(self):
+        if use_postgres():
+            conn = pg_conn()
+            cur = conn.cursor()
+            cur.execute("SELECT COUNT(*) FROM waitlist")
+            count = int(cur.fetchone()[0])
+            conn.close()
+            return json_response(self, {"count": count})
+
+        conn = sqlite3.connect(DB_PATH)
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM waitlist")
+        count = int(cur.fetchone()[0])
+        conn.close()
+        return json_response(self, {"count": count})
+
+    def handle_contact_post(self):
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length)
+            data = json.loads(raw.decode("utf-8"))
+        except Exception:
+            return json_response(self, {"error": "Invalid JSON body."}, 400)
+
+        first_name = (data.get("firstName") or "").strip()
+        last_name = (data.get("lastName") or "").strip()
+        email = (data.get("email") or "").strip().lower()
+        role = (data.get("role") or "").strip()
+        message = (data.get("message") or "").strip()
+
+        if not first_name or not last_name or not email or not role or not message:
+            return json_response(self, {"error": "All fields are required."}, 400)
+        if "@" not in email or "." not in email:
+            return json_response(self, {"error": "Please enter a valid email address."}, 400)
+        if len(message) < 20:
+            return json_response(self, {"error": "Message must be at least 20 characters."}, 400)
+
+        created_at = datetime.now(timezone.utc)
+        if use_postgres():
+            conn = pg_conn()
+            cur = conn.cursor()
+            cur.execute(
+                """
+                INSERT INTO contact_messages (first_name, last_name, email, role, message, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                """,
+                (first_name, last_name, email, role, message, created_at),
+            )
+            conn.commit()
+            conn.close()
+            return json_response(self, {"message": "Thank you — we received your message."}, 201)
+
+        created_at_iso = created_at.isoformat()
+        conn = sqlite3.connect(DB_PATH)
+        cur = conn.cursor()
+        cur.execute(
+            """
+            INSERT INTO contact_messages(first_name, last_name, email, role, message, created_at)
+            VALUES(?, ?, ?, ?, ?, ?)
+            """,
+            (first_name, last_name, email, role, message, created_at_iso),
+        )
+        conn.commit()
+        conn.close()
+        return json_response(self, {"message": "Thank you — we received your message."}, 201)
 
     def serve_waitlist_page(self):
         if use_postgres():
@@ -292,6 +393,9 @@ class RamaniHandler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     init_db()
     server = HTTPServer((HOST, PORT), RamaniHandler)
-    print(f"RAMANI server running on http://{HOST}:{PORT}")
-    print(f"Waitlist dashboard: http://{HOST}:{PORT}/waitlist")
+    # 0.0.0.0 is bind-only; browsers need localhost or 127.0.0.1
+    browse = f"http://127.0.0.1:{PORT}"
+    print(f"RAMANI listening on {HOST}:{PORT} (all interfaces)")
+    print(f"Open in your browser: {browse}/")
+    print(f"Waitlist table view: {browse}/waitlist")
     server.serve_forever()

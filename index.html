@@ -3,348 +3,2258 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>RAMANI | Africa’s First Event Safety Network — Coming May 26, 2026</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <meta name="theme-color" content="#faf7f2">
+  <meta name="color-scheme" content="light">
+  <title>RAMANI | Africa’s First Event Safety Coordination Network</title>
+  <meta name="description" content="RAMANI is Africa’s first event safety coordination network — plan safer spaces, respond faster, and coordinate teams in one place. Launch May 26, 2026.">
+  <meta property="og:title" content="RAMANI | Event Safety OS for Africa">
+  <meta property="og:description" content="Plan safer events. Coordinate organizers, venues, and responders in one network. Join the waitlist.">
+  <meta property="og:image" content="https://ramani.onrender.com/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ramani.onrender.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAMANI | Event Safety OS for Africa">
+  <meta name="twitter:description" content="Africa’s first event safety coordination network.">
+  <meta name="twitter:image" content="https://ramani.onrender.com/logo.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0f1a'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='40' font-family='system-ui,sans-serif' font-weight='800' fill='%23FF5A1F'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=Syne:wght@500..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
   <style>
-    /* ... (Existing Styles Kept) ... */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      color: #3a2418;
-      scroll-behavior: smooth;
-      position: relative;
-      min-height: 100vh;
-      background: linear-gradient(120deg, rgba(255, 251, 245, 0.84), rgba(255, 245, 232, 0.8));
+    :root {
+      --brown: #7a4a32;
+      --brown-deep: #4a3228;
+      --brown-mid: #9a6246;
+      --brown-soft: #c9a892;
+      --cream: #faf7f2;
+      --cream-2: #f2ebe4;
+      --paper: #ffffff;
+      --ink: #2a211d;
+      --ink-soft: #5c4d44;
+      --line: rgba(90, 70, 58, 0.14);
+      --flame: #8b4d34;
+      --gold: #b8893a;
+      --teal: #3d6b5c;
+      --bg: var(--cream);
+      --bg2: var(--cream-2);
+      --surface: rgba(255, 255, 255, 0.94);
+      --text: var(--ink);
+      --muted: var(--ink-soft);
+      --nav-h: 72px;
     }
 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(1200px 700px at 50% -15%, rgba(154, 98, 70, 0.09), transparent 55%),
+        radial-gradient(800px 500px at 100% 40%, rgba(184, 137, 58, 0.06), transparent 50%),
+        radial-gradient(700px 450px at 0% 80%, rgba(61, 107, 92, 0.05), transparent 50%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: url("logo.png");
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: min(76vw, 760px) auto;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(122, 74, 50, 0.06), transparent 50%);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.14;
+    }
+    body::after {
+      display: none;
+    }
+    .noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+    /* ----- Nav ----- */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(250, 247, 242, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 24px rgba(42, 33, 29, 0.06);
+    }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(139, 77, 52, 0.35), rgba(184, 137, 58, 0.3), transparent);
+      opacity: 0.9;
+    }
+    .navbar {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-img-nav {
+      height: 36px;
+      width: auto;
+      border-radius: 8px;
+      transition: filter 0.35s ease, transform 0.25s ease;
+    }
+    .logo-area:hover .logo-img-nav {
+      filter: drop-shadow(0 2px 8px rgba(122, 74, 50, 0.25));
+      transform: scale(1.02);
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 1.15rem;
+    }
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-desktop a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .nav-desktop a.nav-active {
+      color: var(--text);
+    }
+    .nav-desktop a.nav-active::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--brown), var(--gold));
+    }
+    .nav-desktop a:hover { color: var(--text); background: rgba(122, 74, 50, 0.08); }
+    .signup-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff !important;
+      background: linear-gradient(135deg, var(--brown), var(--brown-mid));
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(122, 74, 50, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .signup-nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(122, 74, 50, 0.35); }
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+    .nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 33, 29, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 98;
+    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(86vw, 320px);
+      height: 100%;
+      background: linear-gradient(165deg, #fffefb, var(--cream-2));
+      border-left: 1px solid var(--line);
+      z-index: 99;
+      padding: calc(var(--nav-h) + 16px) 24px 32px;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .nav-drawer.is-open { transform: translateX(0); }
+    .nav-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-drawer a:hover, .nav-drawer a.nav-active {
+      background: rgba(122, 74, 50, 0.1);
+      border-color: rgba(122, 74, 50, 0.22);
+    }
+    .nav-drawer .signup-nav-btn { justify-content: center; margin-top: 12px; width: 100%; }
+
+    @media (max-width: 900px) {
+      .nav-desktop { display: none; }
+      .nav-toggle { display: flex; }
+    }
+    @media (min-width: 901px) {
+      .nav-drawer, .nav-overlay { display: none !important; }
     }
 
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 2; }
+    /* ----- Sections ----- */
+    section { scroll-margin-top: calc(var(--nav-h) + 12px); position: relative; }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .section-lead { color: var(--muted); max-width: 640px; line-height: 1.65; margin-bottom: 32px; }
 
-    :root {
-      --primary: #c4450e;
-      --primary-dark: #8f2f08;
-      --accent-gold: #e5a65a;
-      --text-deep: #3a2418;
-      --text-soft: #6a4531;
-      --cream: #fff8ed;
-      --border-light: rgba(123, 65, 27, 0.18);
+    /* ----- Hero (Flash-style split + device) ----- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: min(92vh, 920px);
+      padding-top: calc(var(--nav-h) + 40px);
+      padding-bottom: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .hero-bg-rings {
+      position: absolute;
+      inset: -5% -20% 0 -20%;
+      height: 95%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 72% 42%, rgba(122, 74, 50, 0.07) 0%, transparent 52%),
+        radial-gradient(ellipse 58% 53% at 72% 42%, transparent 54%, rgba(90, 70, 58, 0.045) 55%, transparent 58%),
+        radial-gradient(ellipse 64% 58% at 72% 42%, transparent 60%, rgba(90, 70, 58, 0.035) 61%, transparent 64%),
+        radial-gradient(ellipse 72% 64% at 72% 42%, transparent 66%, rgba(90, 70, 58, 0.028) 67%, transparent 71%),
+        radial-gradient(ellipse 82% 72% at 72% 42%, transparent 72%, rgba(90, 70, 58, 0.022) 73%, transparent 78%);
+    }
+    .hero-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.92fr);
+      gap: clamp(20px, 4vw, 48px);
+      align-items: center;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 8px;
+      flex: 1 1 auto;
+    }
+    @media (max-width: 960px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-copy .hero-sub-split { text-align: center; justify-content: center; }
+      .hero-cta-pill { align-self: center; }
+    }
+    .hero-copy {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    @media (max-width: 960px) {
+      .hero-copy { text-align: center; align-items: center; }
+    }
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown-mid);
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4.8vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.25rem;
+      color: #1c1917;
+    }
+    .hero-accent {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      background: linear-gradient(105deg, var(--brown-deep), var(--brown-mid), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .shimmer-text {
+      background: linear-gradient(105deg, var(--brown-deep), var(--brown-mid), var(--gold), var(--brown-mid));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 10s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.35rem;
+      margin-bottom: 2rem;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 2px solid #1c1917;
+      background: transparent;
+      color: #1c1917;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+    }
+    .hero-cta-pill:hover {
+      background: #1c1917;
+      color: #faf7f2;
+      transform: translateY(-1px);
+    }
+    .hero-sub-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(16px, 3vw, 28px);
+      margin-bottom: 2rem;
+      max-width: 540px;
+    }
+    @media (max-width: 600px) {
+      .hero-sub-split { grid-template-columns: 1fr; }
+    }
+    .hero-lead-strong {
+      margin: 0;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #1c1917;
+    }
+    .hero-lead-muted {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    /* ----- Launch countdown (site cream + brown) ----- */
+    .launch-countdown-section {
+      position: relative;
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+      margin: 0 -24px;
+      padding: clamp(52px, 8vw, 80px) 24px clamp(60px, 9vw, 96px);
+      text-align: center;
+      overflow: hidden;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(242, 235, 228, 0.55) 0%, var(--cream) 42%, var(--cream) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .launch-countdown-section::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -38%;
+      width: min(130%, 1000px);
+      height: 78%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse 52% 40% at 50% 100%, rgba(154, 98, 70, 0.1) 0%, rgba(122, 74, 50, 0.04) 50%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .launch-countdown-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 24%, rgba(154, 98, 70, 0.07) 0%, transparent 44px),
+        radial-gradient(circle at 90% 18%, rgba(184, 137, 58, 0.06) 0%, transparent 40px),
+        radial-gradient(circle at 76% 72%, rgba(122, 74, 50, 0.05) 0%, transparent 46px);
+    }
+    .launch-countdown-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .launch-countdown-eyebrow {
+      margin: 0 0 18px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brown-deep);
+    }
+    .launch-countdown-date {
+      margin: 0 0 28px;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .launch-countdown-date strong {
+      color: var(--brown-deep);
+      font-weight: 700;
+    }
+    .launch-countdown-row {
+      display: flex;
+      gap: clamp(14px, 2.8vw, 26px);
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .launch-countdown-section .cd-unit {
+      flex: 1 1 0;
+      min-width: 72px;
+      max-width: 148px;
+      perspective: 900px;
+    }
+    .launch-countdown-section .cd-inner {
+      position: relative;
+      height: clamp(100px, 15vw, 124px);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fff 0%, #faf7f2 45%, var(--cream-2) 100%);
+      border: 1px solid var(--line);
+      box-shadow:
+        0 14px 36px rgba(42, 33, 29, 0.07),
+        inset 0 2px 4px rgba(255, 255, 255, 0.95),
+        inset 0 -12px 28px rgba(90, 70, 58, 0.06);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .launch-countdown-section .cd-unit.is-flip .cd-inner {
+      transform: rotateX(-180deg);
+    }
+    .launch-countdown-section .cd-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.9rem, 5.2vw, 2.85rem);
+      color: var(--brown-deep);
+      letter-spacing: -0.02em;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 42%);
+    }
+    .launch-countdown-section .cd-face.back {
+      transform: rotateX(180deg);
+    }
+    .launch-countdown-section .cd-label {
+      display: block;
+      text-align: center;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(0.72rem, 1.35vw, 0.86rem);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-top: 14px;
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .launch-countdown-section .cd-unit {
+        min-width: calc(50% - 14px);
+        max-width: none;
+      }
+    }
+    /* Device column — photoreal-ish product render */
+    .hero-device-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 420px;
+      padding: 24px 0;
+    }
+    @media (max-width: 960px) {
+      .hero-device-col { min-height: 0; padding: 8px 0 32px; }
+    }
+    .hero-device-stage {
+      position: relative;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+    .hero-phone-3d {
+      transform: rotateY(-11deg) rotateX(3deg) translateZ(0);
+      transform-origin: 50% 60%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) {
+      .hero-device-stage:hover .hero-phone-3d {
+        transform: rotateY(-6deg) rotateX(2deg) translateY(-4px);
+      }
+    }
+    .hero-device-floor {
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      width: 78%;
+      height: 22%;
+      transform: translateX(-50%) rotateX(78deg);
+      background: radial-gradient(ellipse closest-side, rgba(15, 12, 10, 0.28) 0%, transparent 72%);
+      filter: blur(12px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-float-card {
+      position: absolute;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 12, 10, 0.12);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #292524;
+    }
+    .hero-float-card img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+    .hero-float-card.is-left {
+      left: -4%;
+      top: 18%;
+      animation: heroFloat 5s ease-in-out infinite;
+    }
+    .hero-float-card.is-right {
+      right: -2%;
+      top: 38%;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: 50%;
+      justify-content: center;
+      background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+      border: 3px solid #fff;
+      box-shadow: 0 14px 32px rgba(190, 24, 93, 0.18);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      color: #9d174d;
+      animation: heroFloat 5.5s ease-in-out infinite 0.4s;
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @media (max-width: 960px) {
+      .hero-float-card.is-left { left: 4%; top: 8%; }
+      .hero-float-card.is-right { right: 6%; top: 22%; }
+    }
+    .phone-mock {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .phone-ip17 {
+      width: min(292px, 78vw);
+      border-radius: 48px;
+      padding: 12px 10px 14px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, transparent 42%),
+        linear-gradient(165deg, #4a4543 0%, #252220 38%, #0f0e0d 55%, #1a1816 100%);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.2) inset,
+        0 55px 90px -28px rgba(15, 12, 10, 0.55),
+        0 28px 44px -18px rgba(42, 33, 29, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .phone-island {
+      width: 92px;
+      height: 30px;
+      margin: 4px auto 10px;
+      border-radius: 20px;
+      background: #0a0a0a;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .phone-screen-ip17 {
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      min-height: clamp(320px, 48vw, 408px);
+      background-color: #f9f4f6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='44' viewBox='0 0 48 44'%3E%3Cpath fill='none' stroke='%23fbcfe8' stroke-opacity='0.28' stroke-width='0.85' d='M24 38C10 26 4 18 4 12a6.5 6.5 0 0 1 12-3.2A6.5 6.5 0 0 1 44 12c0 6-6 14-20 26z'/%3E%3C/svg%3E");
+      background-size: 44px 40px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+        inset 0 -24px 48px rgba(244, 114, 182, 0.04);
+    }
+    .phone-screen-ip17::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.42) 0%,
+        transparent 38%,
+        transparent 70%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+    }
+    .phone-ip17-status {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px 4px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #1c1917;
+    }
+    .phone-ip17-status .sig {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      font-size: 0.55rem;
+      letter-spacing: 0.06em;
+      color: #44403c;
+    }
+    .phone-role-tagline {
+      position: relative;
+      z-index: 3;
+      margin: 0;
+      padding: 2px 14px 12px;
+      text-align: center;
+      font-size: 0.62rem;
+      line-height: 1.5;
+      color: #57534e;
+      font-weight: 500;
+    }
+    .phone-role-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding: 0 11px 14px;
+    }
+    .phone-role-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      padding: 10px 8px 11px;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 10px 24px rgba(15, 12, 10, 0.07),
+        0 2px 6px rgba(15, 12, 10, 0.04);
+      border: 1px solid rgba(251, 207, 232, 0.45);
+    }
+    .phone-role-card.role-attendee {
+      box-shadow:
+        0 0 0 2px rgba(236, 72, 153, 0.45),
+        0 10px 24px rgba(236, 72, 153, 0.12);
+      border-color: rgba(244, 114, 182, 0.65);
+    }
+    .phone-role-card.role-organizer {
+      border-color: rgba(251, 207, 232, 0.85);
+    }
+    .phone-role-card.role-security {
+      border-color: rgba(234, 179, 8, 0.55);
+      box-shadow: 0 8px 18px rgba(202, 138, 4, 0.1);
+    }
+    .phone-role-card.role-medical {
+      border-color: rgba(248, 113, 113, 0.55);
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.08);
+    }
+    .phone-role-ico {
+      width: 26px;
+      height: 26px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .phone-role-card h4 {
+      margin: 0 0 5px;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0c0a09;
+      letter-spacing: -0.02em;
+    }
+    .phone-role-card p {
+      margin: 0 0 8px;
+      font-size: 0.58rem;
+      line-height: 1.45;
+      color: #57534e;
+    }
+    .phone-role-cta {
+      display: inline-block;
+      font-size: 0.52rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .phone-role-cta.cta-pink { color: #db2777; }
+    .phone-role-cta.cta-gold { color: #b45309; }
+    .phone-role-cta.cta-red { color: #b91c1c; }
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 28px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+    }
+    .scroll-hint .arrow {
+      width: 22px;
+      height: 22px;
+      border-right: 2px solid var(--flame);
+      border-bottom: 2px solid var(--flame);
+      transform: rotate(45deg);
+      animation: bounceY 1.6s ease-in-out infinite;
+    }
+    @keyframes bounceY {
+      0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.5; }
+      50% { transform: rotate(45deg) translateY(8px); opacity: 1; }
     }
 
-    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border-light); background: rgba(255, 251, 245, 0.82); backdrop-filter: blur(10px); border-radius: 0 0 28px 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+    /* ----- Problem ----- */
+    #problem { padding: 72px 0; }
+    .problem-head .section-title span {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .problem-grid {
+      display: grid;
+      gap: 20px;
+      position: relative;
+    }
+    @media (min-width: 900px) {
+      .problem-grid::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        top: 24px;
+        bottom: 24px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--flame), var(--teal), var(--gold));
+        background-size: 100% 300%;
+        animation: flowV 6s linear infinite;
+        border-radius: 2px;
+        opacity: 0.55;
+      }
+      @keyframes flowV {
+        0% { background-position: 0 0; }
+        100% { background-position: 0 100%; }
+      }
+    }
+    .pitem {
+      position: relative;
+      padding: 22px 22px 22px 52px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 20px rgba(42, 33, 29, 0.04);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
+    @media (min-width: 900px) { .pitem { margin-left: 12px; } }
+    .pitem::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 3px;
+      background: transparent;
+      box-shadow: none;
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    .pitem:hover::before {
+      background: var(--brown);
+      box-shadow: 0 0 14px rgba(122, 74, 50, 0.35);
+    }
+    .pitem:hover {
+      border-color: rgba(122, 74, 50, 0.28);
+      transform: translateY(-2px);
+    }
+    .pitem-num {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--flame);
+      margin-bottom: 8px;
+    }
 
-    .logo-area { display: flex; align-items: center; gap: 12px; }
-
-    /* New styles for the logo image */
-    .logo-img-nav { height: 44px; width: auto; border-radius: 8px; }
-
-    .logo-text { font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: 0.08em; }
-    .nav-links { display: flex; gap: 26px; align-items: center; }
-    .nav-links a { text-decoration: none; font-weight: 500; color: var(--text-deep); transition: 0.2s; position: relative; }
-    .signup-nav-btn { background: rgba(196, 69, 14, 0.12); padding: 10px 20px !important; border-radius: 40px; font-weight: 600; color: var(--primary) !important; border: 1px solid rgba(196, 69, 14, 0.3); }
-
-    .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 64px 0 48px 0; }
-    .hero-left { flex: 1.2; }
-    .hero-badge { background: rgba(196, 69, 14, 0.12); display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 40px; font-weight: 600; color: var(--primary); margin-bottom: 24px; }
-    .hero-left h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; font-family: 'Outfit', sans-serif; }
-    .hero-left p { line-height: 1.7; color: var(--text-soft); }
-    .hero-right { flex: 0.9; background: rgba(255, 255, 245, 0.85); backdrop-filter: blur(8px); padding: 32px 28px; border-radius: 32px; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.08); border: 1px solid rgba(196, 69, 14, 0.15); }
-
-    .solution-section { padding: 70px 0; text-align: left; background: rgba(255, 249, 240, 0.72); backdrop-filter: blur(8px); border-radius: 38px; margin: 20px 0; border: 1px solid rgba(196, 69, 14, 0.12); }
-    .section-inner { max-width: 900px; margin: 0 auto; padding: 0 20px; }
-    .solution-section h2 { font-family: 'Outfit', sans-serif; margin-bottom: 18px; }
-    .statement-title { margin-top: 28px; margin-bottom: 10px; font-weight: 700; color: #9b390c; letter-spacing: 0.01em; }
-    .solution-section p { margin-bottom: 12px; line-height: 1.75; color: var(--text-soft); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
-    .about-card { padding: 22px; border-radius: 20px; background: rgba(255,255,255,0.76); border: 1px solid rgba(196, 69, 14, 0.2); }
-    .about-card h4 { font-family: 'Outfit', sans-serif; margin-bottom: 10px; color: #8f2f08; }
-    .about-note { margin-top: 18px; padding: 14px 16px; border-left: 4px solid #c4450e; background: rgba(196, 69, 14, 0.1); border-radius: 8px; }
-    .mini-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-    .mini-btn { text-decoration: none; border-radius: 999px; padding: 10px 16px; font-weight: 600; border: 1px solid rgba(143, 47, 8, 0.25); color: #8f2f08; background: rgba(255,255,255,0.72); }
-    .bottom-cta { position: relative; overflow: hidden; background: linear-gradient(145deg, #8f2f08, #c4450e); backdrop-filter: blur(8px); border-radius: 48px; padding: 56px 48px; margin: 40px 0 56px; color: #fffaf4; border: 1px solid rgba(255, 214, 156, 0.36); box-shadow: 0 22px 40px rgba(114, 45, 10, 0.45); }
-    .bottom-cta::before {
+    /* ----- Solution cards ----- */
+    #solution { padding: 56px 0 80px; }
+    .sol-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .sol-grid { grid-template-columns: 1fr; } }
+    .sol-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 28px 24px 26px;
+      background: linear-gradient(165deg, #fff, var(--cream-2));
+      border: 1px solid var(--line);
+      overflow: hidden;
+      --mx: 50%;
+      --my: 40%;
+      transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+    }
+    .sol-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(135deg, rgba(198, 169, 107, 0.18) 25%, transparent 25%),
-        linear-gradient(225deg, rgba(198, 169, 107, 0.18) 25%, transparent 25%),
-        linear-gradient(315deg, rgba(255, 223, 176, 0.16) 25%, transparent 25%),
-        linear-gradient(45deg, rgba(255, 223, 176, 0.16) 25%, transparent 25%);
-      background-position: 18px 0, 18px 0, 0 0, 0 0;
-      background-size: 36px 36px;
+      background:
+        radial-gradient(420px circle at var(--mx) var(--my), rgba(154, 98, 70, 0.12), transparent 45%),
+        radial-gradient(280px circle at var(--mx) var(--my), rgba(61, 107, 92, 0.08), transparent 40%);
+      opacity: 0.95;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .sol-card::after {
+      content: attr(data-num);
+      position: absolute;
+      right: 12px;
+      bottom: 4px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 4rem;
+      color: rgba(122, 74, 50, 0.06);
+      pointer-events: none;
+      transform: scale(0.85);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.35s ease;
+    }
+    .sol-card:hover::after { opacity: 1; transform: scale(1); }
+    .sol-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--flame), var(--gold), var(--teal));
+      background-size: 200% 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: topSweep 1.1s ease forwards;
+    }
+    .sol-card[data-i="1"] .sol-top { animation-delay: 0.5s; }
+    .sol-card[data-i="2"] .sol-top { animation-delay: 1s; }
+    .sol-card[data-i="3"] .sol-top { animation-delay: 1.5s; }
+    @keyframes topSweep {
+      to { transform: scaleX(1); }
+    }
+    .sol-card > .sol-inner { position: relative; z-index: 1; }
+    .sol-icon {
+      font-size: 2rem;
+      display: inline-block;
+      margin-bottom: 14px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sol-card:hover .sol-icon { transform: rotate(5deg) scale(1.1); }
+    .sol-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(122, 74, 50, 0.22);
+      box-shadow: 0 16px 40px rgba(42, 33, 29, 0.08);
+    }
+    .sol-card .grid-tex {
+      position: absolute;
+      inset: 0;
       opacity: 0.35;
       pointer-events: none;
+      background-image:
+        linear-gradient(rgba(90, 70, 58, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 70, 58, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
-    .bottom-cta > * { position: relative; z-index: 1; }
-    .countdown { display: flex; gap: 20px; flex-wrap: wrap; margin: 24px 0 20px; }
-    .time-card { background: rgba(255,255,255,0.12); border-radius: 28px; padding: 14px; min-width: 85px; text-align: center; }
-    .time-number { font-size: 2.5rem; font-weight: 800; }
-    .launch-status-banner { margin-top: 8px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); font-weight: 600; }
-    .launch-status-banner.launched { background: linear-gradient(90deg, rgba(255,179,71,0.28), rgba(255,125,77,0.3)); border-color: rgba(255,220,120,0.7); color: #fff6df; }
+    .sol-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 10px; color: var(--ink); }
+    .sol-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
 
-    .blog-strip { margin: 20px 0 30px; padding: 30px; border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,248,236,0.75)); border: 1px solid rgba(0,0,0,0.06); }
-    .blog-strip h3 { margin-bottom: 8px; font-family: 'Outfit', sans-serif; }
-    .blog-subtitle { margin-bottom: 16px; color: var(--text-soft); }
-    .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 14px; }
-    .blog-card { padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.86); border: 1px solid rgba(196, 69, 14, 0.14); }
-    .blog-card .tag { display: inline-block; margin-bottom: 8px; font-size: 0.75rem; padding: 4px 9px; border-radius: 999px; background: rgba(196, 69, 14, 0.12); color: #8f2f08; font-weight: 600; }
-    .blog-card h4 { margin-bottom: 6px; font-size: 1rem; }
-    .blog-card p { color: var(--text-soft); font-size: 0.9rem; line-height: 1.5; }
-    .footer { text-align: center; padding: 36px 0 48px; border-top: 1px solid rgba(0,0,0,0.08); font-size: 0.85rem; color: #7a5a43; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
-    .toast-msg { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #8f2f08; color: #ffedd5; padding: 12px 28px; border-radius: 60px; z-index: 1000; opacity: 0; transition: 0.2s; pointer-events: none; }
-    .toast-msg.show { opacity: 1; }
+    /* ----- How it works (map + 4 points) ----- */
+    #how { padding: 40px 0 88px; }
+    .how-map {
+      position: relative;
+      min-height: 460px;
+      margin-top: 28px;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.75), var(--cream-2));
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      overflow: hidden;
+    }
+    .how-map-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .how-map-lines path {
+      fill: none;
+      stroke: rgba(122, 74, 50, 0.35);
+      stroke-width: 2;
+      stroke-dasharray: 8 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .how-step.how-point {
+      position: absolute;
+      left: var(--px);
+      top: var(--py);
+      width: min(240px, 42vw);
+      text-align: left;
+      opacity: 0;
+      transform: translate(-50%, -50%) translateY(12px);
+    }
+    .how-step.how-point.is-in {
+      animation: stepInMap 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes stepInMap {
+      to { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+    }
+    .how-pin {
+      width: 36px;
+      height: 36px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, var(--brown), var(--brown-mid));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 14px rgba(122, 74, 50, 0.35);
+      margin-bottom: 10px;
+    }
+    .how-pin span {
+      display: block;
+      transform: rotate(45deg);
+    }
+    .how-point-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(42, 33, 29, 0.08);
+    }
+    .how-point-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .how-point-card p {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+    @media (max-width: 900px) {
+      .how-map { min-height: 0; padding: 20px 16px 8px; }
+      .how-map-lines { display: none; }
+      .how-step.how-point {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+        transform: none;
+        width: 100%;
+        margin-bottom: 18px;
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      .how-step.how-point.is-in {
+        animation: stepIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      @keyframes stepIn {
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
 
-    @media (max-width: 900px) { .hero-left h1 { font-size: 2.5rem; } .blog-grid, .about-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 700px) { .navbar { flex-direction: column; } .nav-links { justify-content: center; gap: 20px; } }
+    /* ----- Blog ----- */
+    #blog { padding: 48px 0 72px; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    @media (max-width: 900px) { .blog-grid { grid-template-columns: 1fr; } }
+    .blog-card {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(122, 74, 50, 0.25);
+      box-shadow: 0 16px 44px rgba(42, 33, 29, 0.1);
+    }
+    .blog-card-head {
+      position: relative;
+      height: 120px;
+      background:
+        radial-gradient(at 25% 25%, rgba(154, 98, 70, 0.35), transparent 55%),
+        radial-gradient(at 85% 35%, rgba(184, 137, 58, 0.28), transparent 50%),
+        radial-gradient(at 50% 95%, rgba(61, 107, 92, 0.2), transparent 50%),
+        var(--cream-2);
+    }
+    .blog-read {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .blog-card-body { padding: 18px 18px 20px; flex: 1; display: flex; flex-direction: column; }
+    .blog-card .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(122, 74, 50, 0.1);
+      color: var(--brown-deep);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .blog-card h4 { font-family: 'Syne', sans-serif; font-size: 1.05rem; margin-bottom: 8px; }
+    .blog-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.55; flex: 1; }
+    .blog-link {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .blog-link span.icon {
+      display: inline-block;
+      transition: transform 0.35s ease;
+    }
+    .blog-card:hover .blog-link span.icon { transform: translateX(6px); }
+    .blog-cta-wrap { text-align: center; margin-top: 28px; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      background: var(--paper);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover {
+      border-color: rgba(122, 74, 50, 0.35);
+      background: rgba(122, 74, 50, 0.06);
+    }
+
+    /* ----- Waitlist / CTA (design system block) ----- */
+    #waitlist.section-cta.wl-pro {
+      --wl-accent: #7a4a32;
+      --wl-accent2: #9a6246;
+      --wl-gold: #b8893a;
+      --wl-teal: #3d6b5c;
+      --wl-card: #ffffff;
+      --wl-border: rgba(90, 70, 58, 0.12);
+      --wl-border2: rgba(90, 70, 58, 0.18);
+      --wl-muted: #6e5c52;
+      --wl-muted2: #9a8b82;
+      --wl-font: "Plus Jakarta Sans", system-ui, sans-serif;
+      --wl-serif: "Instrument Serif", Georgia, serif;
+      padding: 4rem 0 5rem;
+      font-family: var(--wl-font);
+    }
+    .wl-cta-box {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--wl-card);
+      border: 1px solid var(--wl-border);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 2.75rem;
+      align-items: start;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(42, 33, 29, 0.08);
+    }
+    .wl-cta-box::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(154, 98, 70, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+    .wl-cta-box::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -50px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(61, 107, 92, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .wl-cta-left,
+    .wl-form-box { position: relative; z-index: 1; }
+    .wl-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(122, 74, 50, 0.1);
+      border: 1px solid rgba(122, 74, 50, 0.22);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wl-accent);
+      margin-bottom: 1.1rem;
+    }
+    .wl-cta-left h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #2a211d;
+      margin-bottom: 0.85rem;
+    }
+    .wl-cta-left h2 .wl-grad {
+      background: linear-gradient(90deg, var(--wl-accent), var(--wl-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .wl-cta-left h2 .wl-serif-it {
+      font-family: var(--wl-serif);
+      font-style: italic;
+      font-weight: 400;
+      background: linear-gradient(90deg, var(--wl-accent), var(--wl-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .wl-cta-lead {
+      font-size: 1rem;
+      color: var(--wl-muted);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      max-width: 34rem;
+    }
+    #waitlist .waitlist-countline {
+      margin: 0 0 1.25rem;
+      font-size: 0.95rem;
+      color: var(--wl-muted);
+    }
+    #waitlist .waitlist-countline strong { color: var(--wl-gold); }
+    .wl-cta-count {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+    .wl-cta-count .u {
+      text-align: center;
+      min-width: 52px;
+    }
+    .wl-cta-count .u b {
+      display: block;
+      font-size: clamp(1.75rem, 3vw, 2.1rem);
+      font-weight: 800;
+      color: #2a211d;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .wl-cta-count .u span {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wl-muted2);
+      margin-top: 6px;
+    }
+    .wl-cta-count .sep {
+      font-size: 1.5rem;
+      color: var(--wl-muted2);
+      font-weight: 300;
+      padding-bottom: 14px;
+    }
+    .wl-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .wl-perk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--wl-muted);
+    }
+    .wl-perk i {
+      color: var(--wl-teal);
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+    .wl-form-box {
+      background: var(--cream-2);
+      border: 1px solid var(--wl-border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+    }
+    .wl-form-box h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #2a211d;
+      margin-bottom: 0.35rem;
+    }
+    .wl-form-box .wl-sub {
+      font-size: 14px;
+      color: var(--wl-muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .wl-field {
+      margin-bottom: 1rem;
+    }
+    .wl-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--wl-muted);
+      margin-bottom: 6px;
+    }
+    .wl-field input,
+    .wl-field select {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--wl-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: var(--wl-font);
+      color: #2a211d;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .wl-field input::placeholder { color: var(--wl-muted2); }
+    .wl-field input:focus,
+    .wl-field select:focus {
+      border-color: rgba(122, 74, 50, 0.45);
+      box-shadow: 0 0 0 3px rgba(122, 74, 50, 0.1);
+    }
+    .wl-field input.wl-invalid,
+    .wl-field select.wl-invalid {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+    .wl-field select {
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .wl-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .wl-submit {
+      width: 100%;
+      margin-top: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--wl-font);
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--wl-accent), var(--wl-accent2));
+      color: #fff;
+      box-shadow: 0 6px 22px rgba(122, 74, 50, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .wl-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(122, 74, 50, 0.32);
+    }
+    .wl-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .wl-form-note {
+      font-size: 12px;
+      color: var(--wl-muted2);
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+    .wl-success {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+    .wl-success.show { display: block; }
+    .wl-success i {
+      font-size: 3rem;
+      color: var(--wl-teal);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .wl-success h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2a211d;
+      margin-bottom: 0.4rem;
+    }
+    .wl-success p {
+      font-size: 14px;
+      color: var(--wl-muted);
+      line-height: 1.6;
+    }
+    #waitlist .form-error {
+      margin-top: 10px;
+      text-align: left;
+    }
+    @media (max-width: 960px) {
+      .wl-cta-box {
+        grid-template-columns: 1fr;
+        padding: 2.25rem 1.5rem;
+        gap: 2rem;
+      }
+    }
+    @media (max-width: 520px) {
+      .wl-field-row { grid-template-columns: 1fr; }
+    }
+    .form-error {
+      margin-top: 12px;
+      color: #ff6b6b;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ----- Footer ----- */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 100px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-mini-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .footer-mini-form input {
+      flex: 1;
+      min-width: 160px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+    }
+    .footer-mini-form button {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--brown), var(--brown-mid));
+      color: #fff;
+    }
+    .flags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 1.25rem; }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .social-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 1.1rem;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .social-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .social-btn[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--ink);
+      border: 1px solid var(--line);
+      color: #faf7f2;
+      font-size: 0.72rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ----- Back to top ----- */
+    #backToTop {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.25s;
+      background: linear-gradient(135deg, var(--brown), var(--brown-mid));
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 8px 28px rgba(122, 74, 50, 0.3);
+    }
+    #backToTop.visible { opacity: 1; pointer-events: auto; }
+    #backToTop:hover { transform: translateY(-3px); }
+
+    /* ----- Focus ----- */
+    :focus-visible {
+      outline: 2px solid var(--brown-mid);
+      outline-offset: 3px;
+    }
+
+    /* ----- Reduced motion ----- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .shimmer-text { animation: none; background-position: 50% center; }
+      .scroll-hint .arrow { animation: none !important; }
+      .site-header::after { animation: none !important; }
+      .hero-phone-3d,
+      .hero-device-stage:hover .hero-phone-3d { transform: none !important; }
+      .hero-float-card.is-left,
+      .hero-float-card.is-right { animation: none !important; }
+    }
   </style>
 </head>
 <body>
+  <div class="noise" aria-hidden="true"></div>
 
-<div class="container">
-  <!-- Navigation -->
-  <div class="navbar">
-    <div class="logo-area">
-      <!-- Inserted Logo Image here -->
-      <img src="logo.png" alt="RAMANI Logo" class="logo-img-nav" onerror="this.style.display='none'">
-      <div class="logo-text">RAMANI</div>
-    </div>
-    <div class="nav-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#blog" id="blogLink">Blog</a>
-      <a href="#contact" id="contactLink">Contact</a>
-      <a href="#waitlist" id="signupNavBtn" class="signup-nav-btn"><i class="fas fa-user-plus"></i> Sign up</a>
-    </div>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary">
+      <a class="logo-area" href="#home">
+        <img src="logo.png" alt="" class="logo-img-nav" width="36" height="36" loading="lazy" onerror="this.style.display='none'">
+        <span class="logo-text">RAMANI</span>
+      </a>
+      <div class="nav-desktop">
+        <a href="#home" data-section="home">Home</a>
+        <a href="#problem" data-section="problem">Problem</a>
+        <a href="#solution" data-section="solution">Solution</a>
+        <a href="#how" data-section="how">How it works</a>
+        <a href="#blog" data-section="blog">Blog</a>
+        <a href="#waitlist" data-section="waitlist">Waitlist</a>
+        <a href="#waitlist" class="signup-nav-btn" data-section="waitlist">Join waitlist</a>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+  <div class="nav-overlay" id="navOverlay" hidden></div>
+  <div class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <a href="#home" data-section="home">🏠 Home</a>
+    <a href="#problem" data-section="problem">⚠️ Problem</a>
+    <a href="#solution" data-section="solution">✨ Solution</a>
+    <a href="#how" data-section="how">🧭 How it works</a>
+    <a href="#blog" data-section="blog">📰 Blog</a>
+    <a href="#waitlist" data-section="waitlist">📋 Waitlist</a>
+    <a href="#waitlist" class="signup-nav-btn" data-section="waitlist">Join waitlist</a>
   </div>
 
-  <!-- Hero section -->
-  <section id="home">
-    <div class="hero">
-      <div class="hero-left">
-        <div class="hero-badge"><i class="fas fa-map-marked-alt"></i> RAMANI — Swahili for “map/plan”</div>
-        <h1>Africa’s First <br>Event Safety Network</h1>
-        <p>RAMANI is a safety coordination network built for events in Africa. It helps teams plan safer spaces, respond faster during incidents, and coordinate everyone from organizers to emergency responders in one place.</p>
-        <div class="live-counter-sm" style="margin-top:20px;"><i class="fas fa-shield-alt"></i> Built for safer venues, teams, and attendees</div>
-      </div>
-      <div class="hero-right" id="waitlist">
-        <div class="form-title">Waitlist form</div>
-        <div class="live-counter-sm"><i class="fas fa-envelope-open-text"></i> Join the launch waitlist</div>
-        <form id="topWaitlistForm">
-          <div class="input-group" style="margin-bottom:20px;"><input type="text" id="topFirstName" placeholder="First name" required style="width:100%; padding:14px; border-radius:60px; border:1.5px solid #ede6dc;"></div>
-          <div class="input-group" style="margin-bottom:20px;"><input type="email" id="topEmail" placeholder="Email address" required style="width:100%; padding:14px; border-radius:60px; border:1.5px solid #ede6dc;"></div>
-          <button type="submit" class="signup-nav-btn" style="width:100%; background:var(--primary); color:white !important; border:none; padding:14px; cursor:pointer;"><i class="fas fa-check-circle"></i> Sign up</button>
-        </form>
-        <p style="font-size:0.7rem; margin-top:16px; text-align:center;">early access · live intelligence updates</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- About / Solution -->
-  <section id="about">
-    <div class="solution-section">
-      <div class="section-inner">
-        <h2>THE RAMANI SOLUTION</h2>
-        <p class="statement-title">Detailed problem statement</p>
-        <p>African events are scaling fast, but safety operations are still fragmented. Teams often depend on separate calls, group chats, paper plans, and disconnected trackers. During pressure moments, this causes blind spots: leaders do not see the same live picture, field teams get partial instructions, and response time slows down when it should speed up.</p>
-        <p>Most tools in use were not designed for local venue patterns, staffing constraints, and emergency realities across African markets. That means event organizers do extra manual work, while security and response teams still lack one shared operating view from planning to live execution.</p>
-        <div class="about-grid">
-          <div class="about-card">
-            <h4>Where it breaks today</h4>
-            <p>Planning is static, communication is scattered, and incident workflows are not unified. Even strong teams struggle because the system itself is fragmented.</p>
-          </div>
-          <div class="about-card">
-            <h4>What teams need</h4>
-            <p>One map. One command flow. One source of truth across organizers, venue ops, private security, and emergency responders.</p>
+  <main class="container">
+    <section class="hero" id="home">
+      <div class="hero-bg-rings" aria-hidden="true"></div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="hero-kicker">RAMANI · map / plan</p>
+          <h1>Show your venues <span class="hero-accent">safer</span><br>in one live network</h1>
+          <a href="#waitlist" class="hero-cta-pill">Reserve early access</a>
+          <div class="hero-sub-split">
+            <p class="hero-lead-strong">The venue safety layer teams actually use.</p>
+            <p class="hero-lead-muted">One live map, shared briefings, and clear escalations — from plan to show day across Africa.</p>
           </div>
         </div>
-        <p class="statement-title">Simple conclusion</p>
-        <p>RAMANI turns safety from scattered effort into one coordinated system. Simply put: it helps teams prepare better, detect issues earlier, and respond faster so events stay safer and more trusted.</p>
-        <div class="about-note"><strong>In one line:</strong> RAMANI is the safety coordination network for African events, built to help every team make faster, clearer, safer decisions.</div>
-        <div class="mini-actions">
-          <a class="mini-btn" href="#waitlist">Join waitlist</a>
-          <a class="mini-btn" href="#contact">Contact team</a>
+        <div class="hero-device-col">
+          <div class="hero-device-floor" aria-hidden="true"></div>
+          <div class="hero-device-stage">
+            <div class="hero-float-card is-left" aria-hidden="true">
+              <img src="logo.png" alt="" width="28" height="28" loading="lazy" onerror="this.style.display='none'">
+              <span>RAMANI</span>
+            </div>
+            <div class="hero-float-card is-right" aria-hidden="true">RA</div>
+            <div class="hero-phone-3d">
+              <div class="phone-mock" role="img" aria-label="RAMANI app on iPhone: Attendee, Organizer, Security, and Medical roles.">
+                <div class="phone-ip17">
+                  <div class="phone-island" aria-hidden="true"></div>
+                  <div class="phone-screen phone-screen-ip17">
+                    <div class="phone-ip17-status" aria-hidden="true"><span>9:41</span><span class="sig">●●●<span style="margin-left:4px">▮</span></span></div>
+                    <p class="phone-role-tagline">Safety infrastructure for African events. Real-time emergency response, venue intelligence, and inclusive design.</p>
+                    <div class="phone-role-grid">
+                      <article class="phone-role-card role-attendee">
+                        <svg class="phone-role-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.5" aria-hidden="true"><path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M4 21v-1a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1"/></svg>
+                        <h4>Attendee</h4>
+                        <p>View venue map, send emergency alerts, and manage your safety circle.</p>
+                        <span class="phone-role-cta cta-pink">Join event →</span>
+                      </article>
+                      <article class="phone-role-card role-organizer">
+                        <svg class="phone-role-ico" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="1.5" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <h4>Organizer</h4>
+                        <p>Set up venue maps, drop zone pins, and monitor live alerts.</p>
+                        <span class="phone-role-cta cta-pink">Command center →</span>
+                      </article>
+                      <article class="phone-role-card role-security">
+                        <svg class="phone-role-ico" viewBox="0 0 24 24" fill="none" stroke="#ca8a04" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V7l8-4z"/></svg>
+                        <h4>Security</h4>
+                        <p>Respond to incidents, navigate to locations, and resolve alerts.</p>
+                        <span class="phone-role-cta cta-gold">Security dashboard →</span>
+                      </article>
+                      <article class="phone-role-card role-medical">
+                        <svg class="phone-role-ico" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v1a7 7 0 0 0 14 0V4"/><path d="M8 4V3a1 1 0 0 1 1-1h1M15 4V3a1 1 0 0 0-1-1h-1"/><path d="M12 11v8"/><path d="M9 19h6"/><circle cx="8" cy="11" r="1.8" fill="none"/><circle cx="16" cy="11" r="1.8" fill="none"/></svg>
+                        <h4>Medical</h4>
+                        <p>Accept medical cases, navigate to patients, and mark treated.</p>
+                        <span class="phone-role-cta cta-red">Medical dashboard →</span>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="scroll-hint" id="scrollExplore" role="button" tabindex="0" aria-label="Scroll to explore">
+        <span>Scroll</span>
+        <span class="arrow" aria-hidden="true"></span>
+      </div>
+    </section>
 
-  <section id="blog" class="blog-strip">
-    <h3><i class="fas fa-book-open"></i> RAMANI Blog</h3>
-    <p class="blog-subtitle">Insights for organizers, venue teams, and responders building safer events across Africa.</p>
-    <div class="blog-grid">
-      <article class="blog-card">
-        <span class="tag">Safety Playbook</span>
-        <h4>Pre-event risk planning in 7 steps</h4>
-        <p>A practical framework to map hotspots, assign response roles, and reduce day-of-event chaos.</p>
-      </article>
-      <article class="blog-card">
-        <span class="tag">Operations</span>
-        <h4>How command centers stay aligned</h4>
-        <p>Learn how real-time visibility helps security, logistics, and emergency teams move as one.</p>
-      </article>
-      <article class="blog-card">
-        <span class="tag">Launch</span>
-        <h4>Building RAMANI for African venues</h4>
-        <p>Behind the scenes on why we built RAMANI and the local safety challenges we are solving first.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- Bottom CTA with countdown timer -->
-  <div class="bottom-cta" id="contact">
-    <div class="cta-grid" style="display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; align-items:center;">
-      <div class="timer-block" style="flex:1;">
-        <h3 style="margin-bottom:20px;"><i class="fas fa-calendar-alt"></i> Launching <span id="launchDateLabel">May 26, 2026</span></h3>
-        <div id="launchStatusBanner" class="launch-status-banner">Countdown is live.</div>
-        <div class="countdown">
-          <div class="time-card"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
-          <div class="time-card"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
-          <div class="time-card"><div class="time-number" id="minutes">00</div><div class="time-label">Minutes</div></div>
-          <div class="time-card"><div class="time-number" id="seconds">00</div><div class="time-label">Seconds</div></div>
+    <section id="launch" class="launch-countdown-section" aria-labelledby="launch-heading">
+      <div class="launch-countdown-inner">
+        <p class="launch-countdown-eyebrow">Only left</p>
+        <p id="launch-heading" class="launch-countdown-date">Launch <strong>May 26, 2026</strong> · midnight EAT</p>
+        <div class="launch-countdown-row">
+          <div class="cd-unit" id="cd-days" data-key="d"><div class="cd-inner"><div class="cd-face front"><span class="v">00</span></div><div class="cd-face back"><span class="v">00</span></div></div><span class="cd-label">Days</span></div>
+          <div class="cd-unit" id="cd-hours" data-key="h"><div class="cd-inner"><div class="cd-face front"><span class="v">00</span></div><div class="cd-face back"><span class="v">00</span></div></div><span class="cd-label">Hours</span></div>
+          <div class="cd-unit" id="cd-minutes" data-key="m"><div class="cd-inner"><div class="cd-face front"><span class="v">00</span></div><div class="cd-face back"><span class="v">00</span></div></div><span class="cd-label">Minutes</span></div>
+          <div class="cd-unit" id="cd-seconds" data-key="s"><div class="cd-inner"><div class="cd-face front"><span class="v">00</span></div><div class="cd-face back"><span class="v">00</span></div></div><span class="cd-label">Seconds</span></div>
         </div>
       </div>
-      <div class="cta-signup" style="flex:1; background:rgba(255,255,255,0.1); padding:30px; border-radius:24px;">
-        <h4>Secure early access</h4>
-        <form id="bottomWaitlistForm" style="margin-top:20px;">
-          <input type="text" id="bottomFirstName" placeholder="First name" required style="width:100%; padding:12px; margin-bottom:10px; border-radius:10px; border:none;">
-          <input type="email" id="bottomEmail" placeholder="Email address" required style="width:100%; padding:12px; margin-bottom:10px; border-radius:10px; border:none;">
-          <button type="submit" style="width:100%; padding:12px; background:#FFB347; border:none; border-radius:10px; font-weight:bold; cursor:pointer;">Sign the Waitlist</button>
+    </section>
+
+    <section id="problem">
+      <div class="problem-head">
+        <h2 class="section-title">Why safety breaks at scale — <span>and what it costs</span></h2>
+        <p class="section-lead">African events are scaling fast, but safety operations stay fragmented across chats, calls, and paper. RAMANI exists to give every team the same live picture.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="pitem"><div class="pitem-num" data-target="1" data-pad="2">00</div><h3 style="font-family:Syne,sans-serif;margin-bottom:8px;">Fragmented communication</h3><p style="color:var(--muted);line-height:1.65;">Leaders and field teams rarely see the same information at the same time.</p></article>
+        <article class="pitem"><div class="pitem-num" data-target="2" data-pad="2">00</div><h3 style="font-family:Syne,sans-serif;margin-bottom:8px;">Static plans, live chaos</h3><p style="color:var(--muted);line-height:1.65;">Day-of reality diverges from the plan, and updates do not propagate fast enough.</p></article>
+        <article class="pitem"><div class="pitem-num" data-target="3" data-pad="2">00</div><h3 style="font-family:Syne,sans-serif;margin-bottom:8px;">Blind spots under pressure</h3><p style="color:var(--muted);line-height:1.65;">Incidents surface late because signals sit in different channels and tools.</p></article>
+        <article class="pitem"><div class="pitem-num" data-target="4" data-pad="2">00</div><h3 style="font-family:Syne,sans-serif;margin-bottom:8px;">Trust erodes with attendees</h3><p style="color:var(--muted);line-height:1.65;">When coordination falters, perception of safety drops — even for strong teams.</p></article>
+      </div>
+    </section>
+
+    <section id="solution">
+      <h2 class="section-title">One network. One command flow.</h2>
+      <p class="section-lead">RAMANI turns scattered effort into coordinated safety operations built for African venues and staffing realities.</p>
+      <div class="sol-grid">
+        <article class="sol-card" data-i="1" data-num="01"><div class="sol-top"></div><div class="grid-tex"></div><div class="sol-inner"><div class="sol-icon">🛰️</div><h3>Live operating picture</h3><p>Shared visibility across organizers, venue ops, and response so decisions align in real time.</p></div></article>
+        <article class="sol-card" data-i="2" data-num="02"><div class="sol-top"></div><div class="grid-tex"></div><div class="sol-inner"><div class="sol-icon">⚡</div><h3>Faster incident flow</h3><p>Structured handoffs from detection to dispatch — fewer dropped threads when seconds matter.</p></div></article>
+        <article class="sol-card" data-i="3" data-num="03"><div class="sol-top"></div><div class="grid-tex"></div><div class="sol-inner"><div class="sol-icon">🤝</div><h3>Built for local context</h3><p>Designed around venue patterns, staffing constraints, and emergency realities across African markets.</p></div></article>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-lead">Four coordinated steps from plan to live execution — without ripping out how your team already works.</p>
+      <div class="how-map" id="howTrack">
+        <svg class="how-map-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 140 100 L 860 110 L 800 380 L 200 360 Z"/>
+        </svg>
+        <div class="how-step how-point" style="--px:14%;--py:18%" data-delay="0">
+          <div class="how-pin"><span>1</span></div>
+          <div class="how-point-card">
+            <h3>Map the venue</h3>
+            <p>Digital plans, zones, and roles in one place.</p>
+          </div>
+        </div>
+        <div class="how-step how-point" style="--px:86%;--py:20%" data-delay="1">
+          <div class="how-pin"><span>2</span></div>
+          <div class="how-point-card">
+            <h3>Align teams</h3>
+            <p>Shared briefings and checklists before doors open.</p>
+          </div>
+        </div>
+        <div class="how-step how-point" style="--px:80%;--py:74%" data-delay="2">
+          <div class="how-pin"><span>3</span></div>
+          <div class="how-point-card">
+            <h3>Monitor live</h3>
+            <p>Signals roll up to a single command view.</p>
+          </div>
+        </div>
+        <div class="how-step how-point" style="--px:20%;--py:70%" data-delay="3">
+          <div class="how-pin"><span>4</span></div>
+          <div class="how-point-card">
+            <h3>Respond as one</h3>
+            <p>Clear escalation paths to security and emergency partners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2 class="section-title">RAMANI field notes</h2>
+      <p class="section-lead">Short reads for organizers, venue teams, and responders building safer events across Africa.</p>
+      <div class="blog-grid">
+        <article class="blog-card">
+          <div class="blog-card-head"><span class="blog-read">5 min read</span></div>
+          <div class="blog-card-body"><span class="tag">Safety Playbook</span><h4>Pre-event risk planning in 7 steps</h4><p>Map hotspots, assign response roles, and reduce day-of chaos.</p><a class="blog-link" href="#blog">Read more <span class="icon">→</span></a></div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-card-head"><span class="blog-read">4 min read</span></div>
+          <div class="blog-card-body"><span class="tag">Operations</span><h4>How command centers stay aligned</h4><p>Real-time visibility so security, logistics, and emergency teams move as one.</p><a class="blog-link" href="#blog">Read more <span class="icon">→</span></a></div>
+        </article>
+        <article class="blog-card">
+          <div class="blog-card-head"><span class="blog-read">6 min read</span></div>
+          <div class="blog-card-body"><span class="tag">Launch</span><h4>Building RAMANI for African venues</h4><p>Local safety challenges we are solving first — and why coordination beats more tools.</p><a class="blog-link" href="#blog">Read more <span class="icon">→</span></a></div>
+        </article>
+      </div>
+      <div class="blog-cta-wrap"><a class="btn-outline" href="#blog">View all posts</a></div>
+    </section>
+
+    <section id="waitlist" class="section-cta wl-pro" aria-labelledby="waitlist-title">
+      <div class="wl-cta-box">
+        <div class="wl-cta-left">
+          <span class="wl-eyebrow"><i class="ti ti-rocket" aria-hidden="true"></i> Launching May 26, 2026 · EAT</span>
+          <h2 id="waitlist-title">Be first to build safer events with <span class="wl-grad">RAMANI</span></h2>
+          <p class="wl-cta-lead">Join the waitlist for early access, launch updates, and priority onboarding. We are selecting organizers, venues, and safety partners now.</p>
+          <p class="waitlist-countline" id="waitlistCountLine">Loading waitlist momentum…</p>
+          <div class="wl-cta-count" aria-live="polite">
+            <div class="u"><b id="wl-cta-d">--</b><span>Days</span></div>
+            <span class="sep" aria-hidden="true">:</span>
+            <div class="u"><b id="wl-cta-h">--</b><span>Hours</span></div>
+            <span class="sep" aria-hidden="true">:</span>
+            <div class="u"><b id="wl-cta-m">--</b><span>Mins</span></div>
+            <span class="sep" aria-hidden="true">:</span>
+            <div class="u"><b id="wl-cta-s">--</b><span>Secs</span></div>
+          </div>
+          <div class="wl-perks">
+            <span class="wl-perk"><i class="ti ti-check"></i> No credit card required</span>
+            <span class="wl-perk"><i class="ti ti-check"></i> Early access updates — no spam</span>
+            <span class="wl-perk"><i class="ti ti-check"></i> Built for African venues &amp; responders</span>
+            <span class="wl-perk"><i class="ti ti-check"></i> Direct line to the founding team</span>
+          </div>
+        </div>
+        <div class="wl-form-box">
+          <div id="waitlistFormPanel">
+            <h3>Join the waitlist</h3>
+            <p class="wl-sub">Get early access and launch updates. We will reach out before May 26.</p>
+            <form id="mainWaitlistForm" novalidate>
+              <div class="wl-field-row">
+                <div class="wl-field">
+                  <label for="wl-fn">First name</label>
+                  <input type="text" id="wl-fn" name="firstName" autocomplete="given-name" placeholder="Amina">
+                </div>
+                <div class="wl-field">
+                  <label for="wl-ln">Last name</label>
+                  <input type="text" id="wl-ln" autocomplete="family-name" placeholder="Okafor">
+                </div>
+              </div>
+              <div class="wl-field">
+                <label for="waitlistEmail">Work email</label>
+                <input type="email" id="waitlistEmail" name="email" required autocomplete="email" placeholder="you@organization.com">
+              </div>
+              <div class="wl-field">
+                <label for="wl-role">I am a…</label>
+                <select id="wl-role" name="role" required>
+                  <option value="" selected disabled>Select your role</option>
+                  <option>Event organizer</option>
+                  <option>Venue manager</option>
+                  <option>Security professional</option>
+                  <option>Emergency responder</option>
+                  <option>Investor / partner</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button type="submit" class="wl-submit" id="waitlistSubmit"><i class="ti ti-rocket" aria-hidden="true"></i> Secure early access</button>
+              <p class="form-error" id="waitlistError" role="alert" hidden></p>
+              <p class="wl-form-note">No spam. Launch updates and early access only.</p>
+            </form>
+          </div>
+          <div class="wl-success" id="waitlistSuccess" role="status" aria-live="polite">
+            <i class="ti ti-circle-check" aria-hidden="true"></i>
+            <h4>You are on the list</h4>
+            <p>We will reach out before May 26 with early access details.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+          <img src="logo.png" alt="" width="28" height="28" loading="lazy" onerror="this.style.display='none'">
+          <strong style="color:var(--text);font-family:Syne,sans-serif;letter-spacing:0.06em;">RAMANI</strong>
+        </div>
+        <p>Event safety coordination network for Africa.</p>
+        <div class="flags" aria-label="Markets we target"><span title="Kenya">🇰🇪</span><span title="Nigeria">🇳🇬</span><span title="Ghana">🇬🇭</span><span title="South Africa">🇿🇦</span><span title="Tanzania">🇹🇿</span></div>
+      </div>
+      <div>
+        <strong style="color:var(--text);">Newsletter</strong>
+        <p style="margin-top:6px;">Occasional product and safety ops notes.</p>
+        <form class="footer-mini-form" id="footerWaitlistForm">
+          <input type="email" id="footerEmail" required placeholder="Email" autocomplete="email" aria-label="Newsletter email">
+          <button type="submit">Subscribe</button>
         </form>
+        <p class="form-error" id="footerWaitlistError" role="alert" hidden style="margin-top:8px;"></p>
+      </div>
+      <div>
+        <strong style="color:var(--text);">Social</strong>
+        <div class="social-row" style="margin-top:12px;">
+          <a class="social-btn" href="#" data-tip="X / Twitter" aria-label="X">𝕏</a>
+          <a class="social-btn" href="#" data-tip="LinkedIn" aria-label="LinkedIn">in</a>
+          <a class="social-btn" href="#" data-tip="Instagram" aria-label="Instagram">📷</a>
+        </div>
       </div>
     </div>
-  </div>
+    <div class="container footer-bottom">
+      <span>© 2026 RAMANI — building safer African events.</span>
+      <span><a href="mailto:ramanifest@gmail.com" style="color:var(--brown-mid);">ramanifest@gmail.com</a></span>
+    </div>
+  </footer>
 
-  <div class="footer">
-    <span><img src="logo.png" style="height:20px; vertical-align:middle; margin-right:5px;" onerror="this.style.display='none'"> Ramaní .</span>
-    <span>Event Safety Network</span>
-    <span>Contact: <a href="mailto:ramanifest@gmail.com" style="color:inherit;">ramanifest@gmail.com</a></span>
-    <span>© 2026 — building safer African events</span>
-  </div>
-</div>
+  <button type="button" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
 
-<div id="toastMessage" class="toast-msg">✨ Welcome to RAMANI — you're on the list!</div>
+  <script>
+    const API_BASE = ['localhost', '127.0.0.1'].includes(window.location.hostname) ? '' : 'https://ramani.onrender.com';
+    const LAUNCH_EAT = new Date('2026-05-25T21:00:00.000Z');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-<script>
-  // Countdown fixed to May 26, 2026 in local time
-  const launchDate = new Date(2026, 4, 26, 0, 0, 0, 0);
-  const launchStatusBanner = document.getElementById('launchStatusBanner');
-  document.getElementById('launchDateLabel').innerText = launchDate.toLocaleDateString('en-US', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric'
-  });
-  function updateCountdown() {
-    const now = new Date();
-    const diff = launchDate.getTime() - now.getTime();
-    const safeDiff = Math.max(0, diff);
-    document.getElementById('days').innerText = Math.floor(safeDiff / (1000*60*60*24)).toString().padStart(2,'0');
-    document.getElementById('hours').innerText = Math.floor((safeDiff % (86400000)) / 3600000).toString().padStart(2,'0');
-    document.getElementById('minutes').innerText = Math.floor((safeDiff % 3600000) / 60000).toString().padStart(2,'0');
-    document.getElementById('seconds').innerText = Math.floor((safeDiff % 60000) / 1000).toString().padStart(2,'0');
-    if (diff <= 0) {
-      document.getElementById('launchDateLabel').innerText = 'Launched';
-      launchStatusBanner.textContent = '🎉 Launched! RAMANI is live now.';
-      launchStatusBanner.classList.add('launched');
-    } else {
-      launchStatusBanner.textContent = 'Countdown is live.';
-      launchStatusBanner.classList.remove('launched');
+    function apiUrl(path) {
+      const base = API_BASE.replace(/\/$/, '');
+      return (base || '') + path;
     }
-  }
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
 
-  function showToast(message) {
-    const toast = document.getElementById('toastMessage');
-    toast.textContent = message;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }
+    function scrollToId(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: Math.max(0, y), behavior: prefersReduced ? 'auto' : 'smooth' });
+    }
 
-  async function submitWaitlist(firstName, email, source) {
-    const response = await fetch('/api/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ firstName, email, source })
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const id = href.slice(1);
+        if (document.getElementById(id)) {
+          e.preventDefault();
+          scrollToId(id);
+          closeMenu();
+        }
+      });
     });
-    const payload = await response.json();
-    if (!response.ok) {
-      throw new Error(payload.error || 'Could not submit waitlist form.');
+
+    const navToggle = document.getElementById('navToggle');
+    const navDrawer = document.getElementById('navDrawer');
+    const navOverlay = document.getElementById('navOverlay');
+    function openMenu() {
+      navDrawer.hidden = false;
+      navOverlay.hidden = false;
+      navDrawer.classList.add('is-open');
+      navOverlay.classList.add('is-open');
+      navToggle.classList.add('is-open');
+      navToggle.setAttribute('aria-expanded', 'true');
     }
-    return payload;
-  }
+    function closeMenu() {
+      navDrawer.classList.remove('is-open');
+      navOverlay.classList.remove('is-open');
+      navToggle.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      setTimeout(() => {
+        if (!navDrawer.classList.contains('is-open')) navDrawer.hidden = true;
+        if (!navOverlay.classList.contains('is-open')) navOverlay.hidden = true;
+      }, 400);
+    }
+    navToggle.addEventListener('click', () => {
+      if (navDrawer.classList.contains('is-open')) closeMenu();
+      else openMenu();
+    });
+    navOverlay.addEventListener('click', closeMenu);
+    navDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
 
-  // Waitlist form submission to backend DB
-  async function handleSignup(e) {
-    e.preventDefault();
-    const form = e.target;
-    const firstNameInput = form.querySelector('input[type="text"]');
-    const emailInput = form.querySelector('input[type="email"]');
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const firstName = firstNameInput.value.trim();
-    const email = emailInput.value.trim();
-    const source = form.id === 'topWaitlistForm' ? 'top_form' : 'bottom_form';
+    const sections = ['home', 'launch', 'problem', 'solution', 'how', 'blog', 'waitlist'];
+    const navAnchors = document.querySelectorAll('.nav-desktop a[href^="#"], .nav-drawer a[href^="#"]');
+    const sectionRatios = {};
+    const ioNav = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          sectionRatios[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+        });
+        let bestId = 'home';
+        let best = 0;
+        sections.forEach((id) => {
+          const r = sectionRatios[id] || 0;
+          if (r > best) {
+            best = r;
+            bestId = id;
+          }
+        });
+        navAnchors.forEach((a) => {
+          const sec = a.getAttribute('data-section') || a.getAttribute('href')?.slice(1);
+          a.classList.toggle('nav-active', sec === bestId);
+        });
+      },
+      { root: null, rootMargin: '-68px 0px -45% 0px', threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.5, 0.65, 0.8, 1] }
+    );
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) ioNav.observe(el);
+    });
 
-    if (!firstName || !email) {
-      showToast('Please enter your first name and email.');
-      return;
+    const cdState = {};
+    function setCdUnit(unitId, valueStr) {
+      const unit = document.getElementById(unitId);
+      if (!unit) return;
+      const front = unit.querySelector('.cd-face.front .v');
+      const back = unit.querySelector('.cd-face.back .v');
+      const key = unit.getAttribute('data-key');
+      if (cdState[key] === valueStr) return;
+      if (cdState[key] === undefined) {
+        cdState[key] = valueStr;
+        front.textContent = valueStr;
+        back.textContent = valueStr;
+        return;
+      }
+      cdState[key] = valueStr;
+      if (prefersReduced) {
+        front.textContent = valueStr;
+        back.textContent = valueStr;
+        return;
+      }
+      const showingFront = !unit.classList.contains('is-flip');
+      if (showingFront) {
+        back.textContent = valueStr;
+        unit.classList.add('is-flip');
+      } else {
+        front.textContent = valueStr;
+        unit.classList.remove('is-flip');
+      }
+    }
+    function tickLaunch() {
+      const now = Date.now();
+      const diff = Math.max(0, LAUNCH_EAT.getTime() - now);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+      setCdUnit('cd-days', pad(d));
+      setCdUnit('cd-hours', pad(h));
+      setCdUnit('cd-minutes', pad(m));
+      setCdUnit('cd-seconds', pad(s));
+      const wd = document.getElementById('wl-cta-d');
+      if (wd) {
+        wd.textContent = pad(d);
+        document.getElementById('wl-cta-h').textContent = pad(h);
+        document.getElementById('wl-cta-m').textContent = pad(m);
+        document.getElementById('wl-cta-s').textContent = pad(s);
+      }
+    }
+    setInterval(tickLaunch, 1000);
+    tickLaunch();
+
+    (function particles() {
+      if (prefersReduced) return;
+      const c = document.getElementById('heroParticles');
+      if (!c || !c.getContext) return;
+      const ctx = c.getContext('2d');
+      let w, h, dots;
+      function resize() {
+        const r = c.parentElement.getBoundingClientRect();
+        w = c.width = Math.floor(r.width);
+        h = c.height = Math.floor(Math.min(220, r.height || 220));
+        dots = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.6 + Math.random() * 1.8,
+          vx: -0.15 + Math.random() * 0.3,
+          vy: -0.2 + Math.random() * 0.35,
+          a: 0.15 + Math.random() * 0.45,
+        }));
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        dots.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          if (p.y < 0) p.y = h;
+          if (p.y > h) p.y = 0;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(0,212,170,${p.a})`;
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    document.getElementById('scrollExplore')?.addEventListener('click', () => scrollToId('launch'));
+    document.getElementById('scrollExplore')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scrollToId('launch'); }
+    });
+
+    const problemNums = document.querySelectorAll('.pitem-num');
+    const probIo = new IntersectionObserver(
+      (ents, ob) => {
+        ents.forEach((en) => {
+          if (!en.isIntersecting) return;
+          ob.unobserve(en.target);
+          problemNums.forEach((el) => {
+            const t = parseInt(el.getAttribute('data-target'), 10);
+            const pad = parseInt(el.getAttribute('data-pad') || '2', 10);
+            let cur = 0;
+            const dur = 900;
+            const start = performance.now();
+            function step(now) {
+              const p = Math.min(1, (now - start) / dur);
+              cur = Math.round(t * p);
+              el.textContent = String(cur).padStart(pad, '0');
+              if (p < 1) requestAnimationFrame(step);
+              else el.textContent = String(t).padStart(pad, '0');
+            }
+            requestAnimationFrame(step);
+          });
+        });
+      },
+      { threshold: 0.25 }
+    );
+    const problemSec = document.getElementById('problem');
+    if (problemSec) probIo.observe(problemSec);
+
+    document.querySelectorAll('.sol-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '40%');
+      });
+    });
+
+    const howSteps = document.querySelectorAll('.how-step');
+    const howIo = new IntersectionObserver(
+      (ents) => {
+        ents.forEach((en) => {
+          if (!en.isIntersecting) return;
+          howSteps.forEach((st, i) => {
+            const d = parseInt(st.getAttribute('data-delay') || String(i), 10);
+            st.style.animationDelay = prefersReduced ? '0s' : `${d * 0.15}s`;
+            st.classList.add('is-in');
+          });
+          howIo.disconnect();
+        });
+      },
+      { threshold: 0.2 }
+    );
+    const howSec = document.getElementById('how');
+    if (howSec) howIo.observe(howSec);
+
+    async function fetchWaitlistCount() {
+      const line = document.getElementById('waitlistCountLine');
+      try {
+        const res = await fetch(apiUrl('/api/waitlist/count'));
+        if (!res.ok) throw new Error('bad status');
+        const data = await res.json();
+        const n = typeof data.count === 'number' ? data.count : data.total;
+        if (typeof n !== 'number') throw new Error('no count');
+        line.innerHTML = `<strong>${n.toLocaleString()}</strong> people already on the waitlist`;
+      } catch {
+        line.innerHTML = '<strong>200+</strong> people already on the waitlist';
+      }
+    }
+    fetchWaitlistCount();
+
+    function loadConfetti() {
+      return new Promise((resolve, reject) => {
+        if (window.confetti) return resolve(window.confetti);
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js';
+        s.onload = () => resolve(window.confetti);
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
     }
 
-    submitBtn.disabled = true;
-    submitBtn.style.opacity = '0.7';
-    submitBtn.style.cursor = 'not-allowed';
-
-    try {
-      await submitWaitlist(firstName, email, source);
-      showToast('✨ You are on the RAMANI waitlist!');
-      form.reset();
-    } catch (error) {
-      showToast(error.message || 'Signup failed. Please try again.');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.style.opacity = '1';
-      submitBtn.style.cursor = 'pointer';
+    async function postWaitlist(body) {
+      let payloadJson;
+      if (typeof body === 'string') {
+        const email = body.trim().toLowerCase();
+        payloadJson = { email };
+      } else {
+        const fn = (body.firstName || '').trim();
+        const ln = (body.lastName || '').trim();
+        const email = (body.email || '').trim().toLowerCase();
+        const role = (body.role || '').trim();
+        const fullName = [fn, ln].filter(Boolean).join(' ').trim();
+        payloadJson = {
+          email,
+          firstName: fullName || 'Waitlist',
+          source: role ? `waitlist:${role}`.slice(0, 120) : 'waitlist_landing',
+        };
+      }
+      const res = await fetch(apiUrl('/api/waitlist'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payloadJson),
+      });
+      let payload = {};
+      try { payload = await res.json(); } catch { /* ignore */ }
+      if (!res.ok) throw new Error(payload.error || 'Something went wrong. Try again.');
+      return payload;
     }
-  }
 
-  function smoothJump(targetId) {
-    const target = document.getElementById(targetId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
+    const mainForm = document.getElementById('mainWaitlistForm');
+    const waitlistError = document.getElementById('waitlistError');
+    mainForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      waitlistError.hidden = true;
+      ['wl-fn', 'wl-ln', 'waitlistEmail', 'wl-role'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('wl-invalid');
+      });
+      const fn = document.getElementById('wl-fn').value.trim();
+      const ln = document.getElementById('wl-ln').value.trim();
+      const email = document.getElementById('waitlistEmail').value.trim();
+      const role = document.getElementById('wl-role').value.trim();
+      const btn = document.getElementById('waitlistSubmit');
+      let bad = false;
+      if (!fn) {
+        document.getElementById('wl-fn').classList.add('wl-invalid');
+        bad = true;
+      }
+      if (!emailOk(email)) {
+        document.getElementById('waitlistEmail').classList.add('wl-invalid');
+        bad = true;
+      }
+      if (!role) {
+        document.getElementById('wl-role').classList.add('wl-invalid');
+        bad = true;
+      }
+      if (bad) {
+        waitlistError.textContent = 'Please complete first name, work email, and role.';
+        waitlistError.hidden = false;
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await postWaitlist({ firstName: fn, lastName: ln, email, role });
+        mainForm.reset();
+        document.getElementById('wl-role').selectedIndex = 0;
+        document.getElementById('waitlistFormPanel').style.display = 'none';
+        document.getElementById('waitlistSuccess').classList.add('show');
+        if (!prefersReduced) {
+          try {
+            const confetti = await loadConfetti();
+            confetti({ particleCount: 140, spread: 80, origin: { y: 0.65 } });
+          } catch { /* optional */ }
+        }
+        fetchWaitlistCount();
+      } catch (err) {
+        waitlistError.textContent = err.message || 'Signup failed.';
+        waitlistError.hidden = false;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
-  document.getElementById('signupNavBtn').addEventListener('click', function(e) {
-    e.preventDefault();
-    smoothJump('waitlist');
-  });
+    const footerForm = document.getElementById('footerWaitlistForm');
+    const footerErr = document.getElementById('footerWaitlistError');
+    footerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      footerErr.hidden = true;
+      const email = document.getElementById('footerEmail').value.trim();
+      if (!email) {
+        footerErr.textContent = 'Enter an email.';
+        footerErr.hidden = false;
+        return;
+      }
+      try {
+        await postWaitlist(email, footerErr);
+        footerForm.reset();
+      } catch (err) {
+        footerErr.textContent = err.message || 'Subscribe failed.';
+        footerErr.hidden = false;
+      }
+    });
 
-  document.getElementById('contactLink').addEventListener('click', function(e) {
-    e.preventDefault();
-    smoothJump('contact');
-  });
-
-  document.getElementById('blogLink').addEventListener('click', function(e) {
-    e.preventDefault();
-    smoothJump('blog');
-  });
-
-  document.getElementById('topWaitlistForm').addEventListener('submit', handleSignup);
-  document.getElementById('bottomWaitlistForm').addEventListener('submit', handleSignup);
-</script>
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('visible', window.scrollY > 300);
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }));
+  </script>
 </body>
 </html>
